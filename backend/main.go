@@ -47,13 +47,13 @@ func handleSession(w http.ResponseWriter, r *http.Request) {
 
 	shell := findShell()
 
-	homeDir, err := os.UserHomeDir()
-	if err != nil {
-		homeDir = "."
-	}
+	// homeDir, err := os.UserHomeDir()
+	// if err != nil {
+	// 	homeDir = "."
+	// }
 
 	cmd := exec.Command(shell)
-	cmd.Dir = homeDir
+	// cmd.Dir = homeDir
 
 	stdin, err := cmd.StdinPipe()
 	if err != nil {
@@ -116,8 +116,17 @@ func handleSession(w http.ResponseWriter, r *http.Request) {
 			line, err := reader.ReadString('\n')
 			if err != nil {
 				log.Println("stdout read error:", err)
+
+				conn.WriteMessage(websocket.TextMessage, []byte("PWD:"+pwd+"\n"+"You think you're funny? Screw you 🖕"))
+
 				return
 			}
+
+			if strings.Contains(line, "_____tab_____12345") {
+				output.WriteString("lil pup thinks tab works on this 😭")
+				break
+			}
+
 			trimmed := strings.TrimRight(line, "\r\n")
 			if strings.HasPrefix(trimmed, sentinel+"__PWD__") {
 				pwd = strings.TrimPrefix(trimmed, sentinel+"__PWD__")
