@@ -20,8 +20,8 @@ export default function App() {
   }
 
   return (
-    <div className=''>
-      <div style={{ width: 600 }}>
+    <div className='flex w-125 h-125'>
+      <div>
 
         {/* TODO: render lines here */}
         <pre style={{ marginBottom: 8, color: connected ? 'lime' : 'red' }}>
